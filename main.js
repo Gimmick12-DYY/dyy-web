@@ -582,6 +582,16 @@ function initSeqBands() {
     // Two identical units -> seamless loop when translated by -50%.
     track.innerHTML = unit + unit;
   });
+
+  // Let the home hero leave exactly enough room for the band.
+  const homeBand = document.querySelector(".hero--band + .seqband");
+  if (homeBand) {
+    const setH = () =>
+      document.documentElement.style.setProperty("--seqband-h", homeBand.offsetHeight + "px");
+    setH();
+    window.addEventListener("resize", setH);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+  }
 }
 
 /* ------------------------------------------------------------------ *

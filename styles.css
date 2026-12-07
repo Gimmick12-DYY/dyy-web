@@ -920,3 +920,24 @@ a.pub__title:hover {
   .seqband__row { font-size: 0.7rem; }
   .kicker__seq { display: block; border-right: 0; padding-right: 0; margin-bottom: 8px; }
 }
+
+/* Home: keep the sequence band inside the first screen */
+.hero--band {
+  min-height: calc(100vh - var(--seqband-h, 100px));
+  min-height: calc(100svh - var(--seqband-h, 100px));
+}
+
+/* Soft paper glow behind the hero text so the helix never fights it */
+.hero__inner::before {
+  content: "";
+  position: absolute;
+  inset: 20px -90px -60px -110px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(232, 223, 213, 0.82),
+    rgba(232, 223, 213, 0.55) 60%,
+    rgba(232, 223, 213, 0)
+  );
+}
