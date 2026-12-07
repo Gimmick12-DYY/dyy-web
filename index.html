@@ -6,12 +6,12 @@
     <title>Yuyang Deng · Genomics &amp; Neuroscience</title>
     <meta
       name="description"
-      content="Yuyang Deng — CS &amp; Biostatistics at UNC Chapel Hill, working from the single-cell genome to the rhythms of the brain."
+      content="Yuyang Deng — computational scientist at UNC Chapel Hill (Computer Science &amp; Biostatistics) building machine-learning methods for gene regulation, single-cell genomics, and brain imaging genetics."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -37,17 +37,17 @@
       <section class="hero">
         <canvas class="hero__canvas" id="strandCanvas" aria-hidden="true"></canvas>
         <div class="hero__inner">
-          <p class="hero__eyebrow">Yuyang Deng &nbsp;·&nbsp; Genomics · Neuroscience</p>
+          <p class="hero__eyebrow">Yuyang Deng &nbsp;·&nbsp; Machine Learning · Genomics · Neuroscience</p>
           <h1 class="hero__title">
             One strand,<br />
             <span class="hero__accent">two worlds.</span>
           </h1>
           <p class="hero__lede">
-            I'm a Computer Science &amp; Biostatistics student at
-            <strong>UNC Chapel Hill</strong>, working from the single-cell
-            <strong>genome</strong> to the rhythms of the
-            <strong>brain</strong> — following a single thread from the double
-            helix to the waveform.
+            I'm a computational scientist studying Computer Science &amp;
+            Biostatistics at <strong>UNC Chapel Hill</strong>. I build
+            machine-learning and statistical methods that read the regulatory
+            code of the <strong>genome</strong> and connect genetic variation to
+            the structure and rhythms of the <strong>brain</strong>.
           </p>
           <div class="hero__cta">
             <a class="btn btn--primary" href="#research">Explore the research</a>
@@ -57,30 +57,47 @@
         <p class="hero__quote">Life finds a way.</p>
       </section>
 
+      <!-- Double-stranded sequence band with TF motifs -->
+      <div class="seqband" aria-hidden="true">
+        <div class="seqband__ends"><span>5′</span><span>3′</span></div>
+        <div class="seqband__viewport"><div class="seqband__track"></div></div>
+        <div class="seqband__ends"><span>3′</span><span>5′</span></div>
+      </div>
+
       <!-- About -->
       <section class="section about" id="about">
-        <p class="section__kicker">About</p>
+        <p class="section__kicker"><span class="kicker__seq" title="TATA box: where transcription begins" aria-hidden="true"><span class="b-T">T</span><span class="b-A">A</span><span class="b-T">T</span><span class="b-A">A</span><span class="b-A">A</span><span class="b-A">A</span></span>About</p>
         <h2 class="section__title">From base pairs to brain rhythms</h2>
         <div class="about__grid">
-          <p class="about__lead">
-            I'm Yuyang Deng — an undergraduate at UNC Chapel Hill pursuing a B.S.
-            in Computer Science and a B.S. in Biostatistics, with a minor in Data
-            Science (expected May 2027).
-          </p>
+          <div class="about__col">
+            <p class="about__lead">
+              I'm Yuyang Deng — an undergraduate at UNC Chapel Hill pursuing a B.S.
+              in Computer Science and a B.S. in Biostatistics, with a minor in Data
+              Science (expected May 2027).
+            </p>
+            <figure class="motif-logo">
+              <div id="motifLogo"></div>
+              <figcaption>Sequence logo of a CTCF-like binding motif (illustrative). Letter height is information content in bits.</figcaption>
+            </figure>
+          </div>
           <p class="about__body">
             My work lives at the seam between two scales of biology: the
-            molecular instructions encoded in the genome, and the electrical
-            choreography those instructions produce in the brain. Across labs at
-            UNC and Duke, I build computational pipelines and machine-learning
-            models that span single-cell epigenetics, neuroimaging-genetics, and
-            the analysis of brain-wave dynamics.
+            regulatory instructions encoded in the genome, and the brain those
+            instructions help build. At UNC I lead computational analysis for a
+            single-cell transcription-factor binding project in the Xu Lab and
+            build imaging-genetics pipelines across 100,000+ participants in the
+            BIG-S2 Lab; at Duke I applied machine learning to clinical neural
+            recordings in PTSD and OCD. I'm drawn to questions in machine
+            learning for gene regulation, single-cell epigenomics and 3D genome
+            organization, and statistical genetics of brain structure and
+            neuropsychiatric disease.
           </p>
         </div>
       </section>
 
       <!-- Research -->
       <section class="section research" id="research">
-        <p class="section__kicker">Research focus</p>
+        <p class="section__kicker"><span class="kicker__seq" title="E-box motif" aria-hidden="true"><span class="b-C">C</span><span class="b-A">A</span><span class="b-C">C</span><span class="b-G">G</span><span class="b-T">T</span><span class="b-G">G</span></span>Research focus</p>
         <h2 class="section__title">Two threads of inquiry</h2>
 
         <div class="research__grid">
@@ -88,11 +105,13 @@
             <canvas class="card__canvas" id="dnaCanvas" aria-hidden="true"></canvas>
             <div class="card__body">
               <span class="card__tag">The double helix</span>
-              <h3 class="card__title">Genomics &amp; epigenetics</h3>
+              <h3 class="card__title">Gene regulation &amp; single-cell genomics</h3>
               <p class="card__text">
-                Single-cell transcription factors and the human genome — building
-                data imputation and augmentation methods to overcome sparsity in
-                large-scale single-cell data (UNC Lineberger, Jie Lab).
+                Profiling transcription-factor binding in single cells — building
+                the analysis from sparse reads to binding tracks, benchmarking
+                imputation methods for extremely sparse data, and modeling how
+                factors bind together and regulate their target genes (UNC
+                Lineberger, Xu Lab).
               </p>
             </div>
           </article>
@@ -101,11 +120,12 @@
             <canvas class="card__canvas" id="waveCanvas" aria-hidden="true"></canvas>
             <div class="card__body">
               <span class="card__tag">The brain-wave</span>
-              <h3 class="card__title">Neural dynamics &amp; signals</h3>
+              <h3 class="card__title">Brain imaging genetics &amp; neural signals</h3>
               <p class="card__text">
-                Modeling brain-wave activity in TR-PTSD and OCD — computing
-                metrics like MESOR, entropy, and rhythmic amplitude on clinical
-                trial data (Duke School of Medicine, Suthana Lab).
+                Linking genetic variation to brain structure and disease —
+                deriving MRI phenotypes at UK Biobank scale (UNC, BIG-S2 Lab) —
+                and modeling rhythm and complexity in clinical neural recordings
+                from TR-PTSD and OCD (Duke, Suthana Lab).
               </p>
             </div>
           </article>
@@ -114,18 +134,37 @@
 
       <!-- Experience -->
       <section class="section experience" id="experience">
-        <p class="section__kicker">Experience</p>
+        <p class="section__kicker"><span class="kicker__seq" title="AP-1 motif" aria-hidden="true"><span class="b-T">T</span><span class="b-G">G</span><span class="b-A">A</span><span class="b-C">C</span><span class="b-T">T</span><span class="b-C">C</span><span class="b-A">A</span></span>Experience</p>
         <h2 class="section__title">Where I do the work</h2>
         <ol class="pub__list">
           <li class="pub">
-            <span class="pub__year">2026</span>
+            <span class="pub__year">2026–</span>
             <div class="pub__body">
-              <span class="pub__title">Research Technician — UNC Lineberger Comprehensive Cancer Center</span>
-              <p class="pub__authors"><strong>Jie Lab</strong> · Epigenetics &amp; single-cell genomics</p>
+              <span class="pub__title">Research Lead for Computational Analysis — UNC Lineberger Comprehensive Cancer Center</span>
+              <p class="pub__authors"><strong>Xu Lab</strong> (PI: Jie Xu) · Single-cell genomics &amp; gene regulation</p>
               <p class="pub__venue">
-                Lead a data imputation/augmentation pipeline to solve transcription-factor
-                genome sparsity; compute large-scale ML models in Python/MATLAB/R for
-                metrics such as t-SNE, BW, and UMI on single-cell data.
+                Lead the computational analysis of a new single-cell assay profiling the
+                genome-wide binding of dozens of transcription factors and chromatin
+                regulators: the workflow from sparse reads to binding tracks and quality
+                control, a benchmark of imputation methods for extremely sparse data,
+                network analysis of coordinated binding, and a
+                TF-to-target-gene regulatory model. Maintain the lab's analysis codebase
+                on the Longleaf cluster and mentor undergraduate researchers.
+              </p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__year">2025–</span>
+            <div class="pub__body">
+              <span class="pub__title">Research Assistant — UNC Gillings School of Global Public Health</span>
+              <p class="pub__authors"><strong>BIG-S2 Lab</strong> (PI: Hongtu Zhu) · Brain imaging genetics</p>
+              <p class="pub__venue">
+                Build MRI pipelines (MATLAB, ANTs, TBSS) that derive structural and
+                diffusion imaging phenotypes, scaled to 100,000+ participants across
+                UK Biobank, HABS-HD and MCSA for a multimodal imaging-genetics study of
+                Alzheimer's disease; contributed imaging phenotypes to a whole-genome
+                sequencing study of ~80,000 UK Biobank participants. Also develop the
+                Python backend of an LLM-assisted ADRD knowledge graph.
               </p>
             </div>
           </li>
@@ -133,24 +172,13 @@
             <span class="pub__year">2025</span>
             <div class="pub__body">
               <span class="pub__title">Machine Learning Research Assistant — Duke University School of Medicine</span>
-              <p class="pub__authors"><strong>Suthana Lab</strong> · Computational neuroscience</p>
+              <p class="pub__authors"><strong>Suthana Lab</strong> (PI: Nanthia Suthana) · Computational psychiatry</p>
               <p class="pub__venue">
-                Neuroscientific research on TR-PTSD and OCD using biostatistical methods;
-                brain-wave metrics (MESOR, entropy, rhythmic amplitude) via PyTorch/MATLAB/R;
-                co-built a Unity VR program (C#) tracking OCD patients' eye-gaze distance.
-              </p>
-            </div>
-          </li>
-          <li class="pub">
-            <span class="pub__year">2025</span>
-            <div class="pub__body">
-              <span class="pub__title">Research Assistant — UNC Gillings School of Global Public Health</span>
-              <p class="pub__authors"><strong>BIG-S2 Research Group</strong> · Neuroimaging-genetics</p>
-              <p class="pub__venue">
-                Processed clinical MRI through MATLAB pipelines; ran parallel jobs (ANTs,
-                AlphaFold3, TBSS) on 100,000+ patients (HABS-HD, MCSA, UK Biobank) for a
-                multimodal neuroimaging-genetic study of Alzheimer's; Python backend for an
-                LLM-powered ADRD Knowledge Graph.
+                Applied biostatistical and machine-learning models to clinical-trial
+                brain recordings from patients with treatment-resistant PTSD and OCD;
+                built rhythm and complexity features (MESOR, rhythmic amplitude,
+                entropy) in PyTorch, MATLAB and R; co-developed a Unity VR app (C#)
+                that measures patients' eye-gaze during exposure scenarios.
               </p>
             </div>
           </li>
@@ -159,7 +187,7 @@
 
       <!-- Projects -->
       <section class="section projects" id="projects">
-        <p class="section__kicker">Projects</p>
+        <p class="section__kicker"><span class="kicker__seq" title="GATA motif" aria-hidden="true"><span class="b-A">A</span><span class="b-G">G</span><span class="b-A">A</span><span class="b-T">T</span><span class="b-A">A</span><span class="b-A">A</span></span>Projects</p>
         <h2 class="section__title">Things I've built &amp; explored</h2>
         <div class="projects__grid">
           <a class="project" href="#">
@@ -170,7 +198,7 @@
               pipelines, and led the web-dev team building the project site
               (NodeJS, Tailwind).
             </p>
-            <span class="project__meta">Hardware · Web · UNC CS</span>
+            <span class="project__meta">Neuroengineering · Web · 2026</span>
           </a>
           <a class="project" href="#">
             <span class="project__dot" data-world="both"></span>
@@ -179,7 +207,7 @@
               Python backend for an Alzheimer's knowledge graph that uses LLMs
               (OpenAI API) to update research datasets across health metadata.
             </p>
-            <span class="project__meta">LLM · Genomics · 2025</span>
+            <span class="project__meta">LLM · Alzheimer's · 2025–</span>
           </a>
           <a class="project" href="#">
             <span class="project__dot" data-world="both"></span>
@@ -188,7 +216,7 @@
               Parallel pipelines (ANTs, AlphaFold3, TBSS) on the UNC Longleaf
               cluster across 100,000+ patient scans for multimodal analysis.
             </p>
-            <span class="project__meta">Neuroimaging · Genetics</span>
+            <span class="project__meta">Neuroimaging · Genetics · 2025–</span>
           </a>
           <a class="project" href="#">
             <span class="project__dot" data-world="wave"></span>
@@ -197,38 +225,38 @@
               A Unity VR program in C# that tracks OCD patients' eye-gaze distance
               in real-life scenarios for clinical research.
             </p>
-            <span class="project__meta">VR · Neuroscience</span>
+            <span class="project__meta">VR · Neuroscience · 2025</span>
           </a>
         </div>
       </section>
 
       <!-- Publications (preview) -->
       <section class="section publications" id="publications">
-        <p class="section__kicker">Publications</p>
+        <p class="section__kicker"><span class="kicker__seq" title="CTCF: the CCCTC-binding factor" aria-hidden="true"><span class="b-C">C</span><span class="b-C">C</span><span class="b-C">C</span><span class="b-T">T</span><span class="b-C">C</span></span>Publications</p>
         <h2 class="section__title">Selected work</h2>
         <ol class="pub__list">
           <li class="pub">
             <span class="pub__year">2026</span>
             <div class="pub__body">
-              <a class="pub__title" href="publications.html"
-                >Multimodal neuroimaging-genetic analysis of Alzheimer's disease at scale</a
+              <a class="pub__title" href="https://doi.org/10.64898/2026.10.28.26366764" target="_blank" rel="noopener"
+                >A connection-level genetic atlas of human cortical functional connectivity at rest and during a task</a
               >
               <p class="pub__authors">
-                <strong>Yuyang Deng</strong>, Co-author A, Co-author B
+                S. Wu, B. Zhao, Z. Jiang, … <strong>Y. Deng</strong>, … T. Li, H. Zhu
               </p>
-              <p class="pub__venue"><em>In preparation</em></p>
+              <p class="pub__venue"><em>Nature Communications</em>, under review · medRxiv preprint</p>
             </div>
           </li>
           <li class="pub">
-            <span class="pub__year">2025</span>
+            <span class="pub__year">2026</span>
             <div class="pub__body">
               <a class="pub__title" href="publications.html"
-                >Single-cell transcription factor imputation for sparse epigenomic data</a
+                >Rare genetic variation links the human brain to disease beyond common variants</a
               >
               <p class="pub__authors">
-                <strong>Yuyang Deng</strong>, Co-author F, Co-author G
+                Z. Fan, Y. Yang, X. Li, … <strong>Y. Deng</strong>, … H. Zhu, B. Zhao
               </p>
-              <p class="pub__venue"><em>In preparation</em> · UNC Lineberger, Jie Lab</p>
+              <p class="pub__venue"><em>Nature Genetics</em>, under review</p>
             </div>
           </li>
         </ol>
@@ -237,7 +265,7 @@
 
       <!-- Contact -->
       <section class="section contact" id="contact">
-        <p class="section__kicker">Contact</p>
+        <p class="section__kicker"><span class="kicker__seq" title="Poly(A) signal: where a transcript ends" aria-hidden="true"><span class="b-A">A</span><span class="b-A">A</span><span class="b-T">T</span><span class="b-A">A</span><span class="b-A">A</span><span class="b-A">A</span></span>Contact</p>
         <h2 class="section__title">Let's connect the strands</h2>
         <p class="contact__text">
           Open to collaborations, conversations, and questions at the

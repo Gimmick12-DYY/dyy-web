@@ -23,6 +23,13 @@
 
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Muted, earthy nucleotide colours (A, C, G, T) */
+  --base-a: #6f7d5c;
+  --base-c: #5d6f80;
+  --base-g: #b08a4a;
+  --base-t: #a3594a;
 }
 
 * {
@@ -370,6 +377,20 @@ a {
   color: var(--ink-dim);
   font-size: 1rem;
   max-width: 44ch;
+}
+
+.pub__group {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-faint);
+  margin: 0 0 14px;
+}
+
+.pub__list + .pub__group {
+  margin-top: 48px;
 }
 
 /* Experience / list */
@@ -724,4 +745,178 @@ a.pub__title:hover {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+/* ---------- Sequence motifs ---------- */
+
+/* Motif tag in front of each section kicker */
+.kicker__seq {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  margin-right: 14px;
+  padding-right: 14px;
+  border-right: 1px solid var(--line);
+  cursor: help;
+}
+
+.kicker__seq .b-A { color: var(--base-a); }
+.kicker__seq .b-C { color: var(--base-c); }
+.kicker__seq .b-G { color: var(--base-g); }
+.kicker__seq .b-T { color: var(--base-t); }
+
+/* Double-stranded scrolling sequence band */
+.seqband {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  padding: 0 clamp(14px, 3vw, 32px);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  background: linear-gradient(to bottom, rgba(241, 235, 227, 0.6), rgba(241, 235, 227, 0.15));
+}
+
+.seqband__ends {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 30px 0 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.95;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.seqband__viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 30px 0 16px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.seqband__track {
+  display: flex;
+  width: max-content;
+  animation: seq-drift 160s linear infinite;
+  will-change: transform;
+}
+
+.seqband:hover .seqband__track {
+  animation-play-state: paused;
+}
+
+.seqband__row {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.34em;
+  line-height: 1.95;
+  white-space: pre;
+  color: rgba(111, 98, 86, 0.55);
+}
+
+.seqband__row--rev {
+  color: rgba(111, 98, 86, 0.32);
+}
+
+.seqband .motif {
+  position: relative;
+  font-weight: 600;
+}
+
+.seqband__row--rev .motif {
+  opacity: 0.6;
+}
+
+.seqband .b-A { color: var(--base-a); }
+.seqband .b-C { color: var(--base-c); }
+.seqband .b-G { color: var(--base-g); }
+.seqband .b-T { color: var(--base-t); }
+
+/* Motif name + bracket above the top strand */
+.seqband__row--fwd .motif::before {
+  content: attr(data-name);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 4px);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+.seqband__row--fwd .motif::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0.34em;
+  top: -1px;
+  height: 4px;
+  border: 1px solid var(--ink-faint);
+  border-bottom: 0;
+  opacity: 0.6;
+}
+
+@keyframes seq-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Sequence logo figure */
+.about__grid > * {
+  min-width: 0;
+}
+
+
+.motif-logo {
+  margin-top: 34px;
+  max-width: 540px;
+}
+
+.motif-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.logo__letter {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.logo__axis {
+  stroke: var(--ink-faint);
+  stroke-width: 1;
+}
+
+.logo__tick {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  fill: var(--ink-faint);
+}
+
+.motif-logo figcaption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seqband__track { animation: none; }
+}
+
+@media (max-width: 720px) {
+  .seqband__ends { display: none; }
+  .seqband__row { font-size: 0.7rem; }
+  .kicker__seq { display: block; border-right: 0; padding-right: 0; margin-bottom: 8px; }
 }

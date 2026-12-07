@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -35,13 +35,19 @@
       <section class="page-header page-header--art">
         <canvas class="page-header__canvas" id="pageEegCanvas" aria-hidden="true"></canvas>
         <div class="page-header__inner">
-          <p class="section__kicker">Blog</p>
+          <p class="section__kicker"><span class="kicker__seq" title="SP1 motif" aria-hidden="true"><span class="b-G">G</span><span class="b-G">G</span><span class="b-G">G</span><span class="b-C">C</span><span class="b-G">G</span><span class="b-G">G</span></span>Blog</p>
           <h1 class="page-header__title">Notes &amp; essays</h1>
           <p class="page-header__lede">
             Thoughts on research, code, and the space between genomics and the brain.
           </p>
         </div>
       </section>
+
+      <div class="seqband" aria-hidden="true">
+        <div class="seqband__ends"><span>5′</span><span>3′</span></div>
+        <div class="seqband__viewport"><div class="seqband__track"></div></div>
+        <div class="seqband__ends"><span>3′</span><span>5′</span></div>
+      </div>
 
       <section class="section blog-page">
         <div class="writing__list">

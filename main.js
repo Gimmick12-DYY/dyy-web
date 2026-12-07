@@ -504,6 +504,185 @@ function drawOpenCurve(ctx, pts, color, width, alpha) {
   ctx.globalAlpha = 1;
 }
 
+/* ------------------------------------------------------------------ *
+ *  SEQUENCE BAND : a slowly drifting double-stranded DNA sequence
+ *  (5'->3' on top, its complement below) with real transcription-
+ *  factor consensus motifs embedded and labelled.
+ * ------------------------------------------------------------------ */
+const MOTIFS = [
+  { name: "CTCF", seq: "CCACCAGGGGGCGC" },
+  { name: "AP-1", seq: "TGACTCA" },
+  { name: "E-box", seq: "CACGTG" },
+  { name: "GATA", seq: "AGATAA" },
+  { name: "TATA box", seq: "TATAAAA" },
+  { name: "NF-κB", seq: "GGGAATTTCC" },
+  { name: "SP1", seq: "GGGGCGGGG" },
+  { name: "CREB", seq: "TGACGTCA" },
+  { name: "p53", seq: "GGGCATGCCC" },
+];
+
+const COMPLEMENT = { A: "T", C: "G", G: "C", T: "A" };
+
+/* Small seeded RNG so the sequence is identical on every visit. */
+function mulberry32(seed) {
+  return function () {
+    seed |= 0;
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function buildSequence(rand) {
+  // Alternate random spacer DNA with motifs: [{text, motif?}]
+  const parts = [];
+  const bases = "ACGT";
+  MOTIFS.forEach((m) => {
+    const gap = 16 + Math.floor(rand() * 14);
+    let spacer = "";
+    for (let i = 0; i < gap; i++) spacer += bases[Math.floor(rand() * 4)];
+    parts.push({ text: spacer });
+    parts.push({ text: m.seq, motif: m.name });
+  });
+  return parts;
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function rowHtml(parts, strand) {
+  return parts
+    .map((p) => {
+      const text =
+        strand === "fwd"
+          ? p.text
+          : p.text.split("").map((b) => COMPLEMENT[b]).join("");
+      if (!p.motif) return text;
+      const letters = text
+        .split("")
+        .map((b) => `<span class="b-${b}">${b}</span>`)
+        .join("");
+      return `<span class="motif" data-name="${escapeHtml(p.motif)}">${letters}</span>`;
+    })
+    .join("");
+}
+
+function initSeqBands() {
+  document.querySelectorAll(".seqband__track").forEach((track, idx) => {
+    const rand = mulberry32(20270501 + idx * 97);
+    // Two passes through the motif list make one long, varied unit.
+    const parts = buildSequence(rand).concat(buildSequence(rand));
+    const unit =
+      `<div class="seqband__unit">` +
+      `<div class="seqband__row seqband__row--fwd">${rowHtml(parts, "fwd")}</div>` +
+      `<div class="seqband__row seqband__row--rev">${rowHtml(parts, "rev")}</div>` +
+      `</div>`;
+    // Two identical units -> seamless loop when translated by -50%.
+    track.innerHTML = unit + unit;
+  });
+}
+
+/* ------------------------------------------------------------------ *
+ *  SEQUENCE LOGO : an illustrative CTCF-like motif drawn as a
+ *  classic information-content logo (letter height = bits).
+ * ------------------------------------------------------------------ */
+const LOGO_COLORS = { A: "#6f7d5c", C: "#5d6f80", G: "#b08a4a", T: "#a3594a" };
+
+// Consensus base, its probability, and a secondary base per position.
+const LOGO_PWM = [
+  ["T", 0.4, "C"], ["G", 0.45, "A"], ["G", 0.4, "A"], ["C", 0.72, "T"],
+  ["C", 0.86, "G"], ["A", 0.55, "G"], ["C", 0.92, "T"], ["C", 0.95, "T"],
+  ["A", 0.6, "G"], ["G", 0.9, "A"], ["G", 0.7, "A"], ["G", 0.96, "A"],
+  ["G", 0.9, "A"], ["G", 0.55, "T"], ["C", 0.82, "T"], ["G", 0.6, "A"],
+  ["C", 0.55, "T"], ["T", 0.4, "C"], ["A", 0.35, "G"],
+];
+
+function initMotifLogo() {
+  const host = document.getElementById("motifLogo");
+  if (!host) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const colW = 26;
+  const bitH = 52; // px per bit
+  const padL = 34;
+  const padT = 8;
+  const plotH = bitH * 2;
+  const W = padL + LOGO_PWM.length * colW + 6;
+  const H = padT + plotH + 26;
+
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Sequence logo of an illustrative CTCF-like binding motif");
+
+  const el = (name, attrs, text) => {
+    const n = document.createElementNS(NS, name);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    svg.appendChild(n);
+    return n;
+  };
+
+  // Axis: 0, 1, 2 bits
+  const baseY = padT + plotH;
+  el("line", { x1: padL - 6, y1: padT, x2: padL - 6, y2: baseY, class: "logo__axis" });
+  [0, 1, 2].forEach((b) => {
+    const y = baseY - b * bitH;
+    el("line", { x1: padL - 10, y1: y, x2: padL - 6, y2: y, class: "logo__axis" });
+    el("text", { x: padL - 14, y: y + 3.5, class: "logo__tick", "text-anchor": "end" }, String(b));
+  });
+  el("text", { x: 9, y: padT + plotH / 2, class: "logo__tick", transform: `rotate(-90 9 ${padT + plotH / 2})`, "text-anchor": "middle" }, "bits");
+
+  const CAP = 0.73; // cap-height of the mono font, as a fraction of font-size
+  const FS = 40;
+
+  LOGO_PWM.forEach(([cons, p, sec], i) => {
+    const probs = { A: 0, C: 0, G: 0, T: 0 };
+    const rest = 1 - p;
+    probs[cons] = p;
+    probs[sec] += rest * 0.5;
+    const others = "ACGT".split("").filter((b) => b !== cons && b !== sec);
+    others.forEach((b) => (probs[b] += rest * 0.25));
+
+    let entropy = 0;
+    for (const b in probs) if (probs[b] > 0) entropy -= probs[b] * Math.log2(probs[b]);
+    const ic = Math.max(0, 2 - entropy);
+
+    // Stack smallest at the bottom, consensus on top.
+    const order = Object.keys(probs).sort((a, b) => probs[a] - probs[b]);
+    let y = baseY;
+    const x = padL + i * colW;
+    order.forEach((b) => {
+      const h = probs[b] * ic * bitH;
+      if (h < 0.6) return;
+      const sy = h / (FS * CAP);
+      const t = el(
+        "text",
+        {
+          x: 0,
+          y: 0,
+          class: "logo__letter",
+          fill: LOGO_COLORS[b],
+          "font-size": FS,
+          textLength: colW - 2,
+          lengthAdjust: "spacingAndGlyphs",
+          transform: `translate(${x + 1} ${y}) scale(1 ${sy.toFixed(4)})`,
+        },
+        b
+      );
+      t.style.transformOrigin = "0 0";
+      y -= h;
+    });
+
+    if ((i + 1) % 5 === 0 || i === 0) {
+      el("text", { x: x + colW / 2, y: baseY + 16, class: "logo__tick", "text-anchor": "middle" }, String(i + 1));
+    }
+  });
+
+  host.appendChild(svg);
+}
+
 /* ------------------------------------------------------------------ */
 document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("year");
@@ -514,4 +693,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initWaveCard();
   initPageDnaHelix();
   initPageEeg();
+  initSeqBands();
+  initMotifLogo();
 });

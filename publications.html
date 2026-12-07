@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -35,7 +35,7 @@
       <section class="page-header page-header--art">
         <canvas class="page-header__canvas" id="pageDnaCanvas" aria-hidden="true"></canvas>
         <div class="page-header__inner">
-          <p class="section__kicker">Publications</p>
+          <p class="section__kicker"><span class="kicker__seq" title="CTCF: the CCCTC-binding factor" aria-hidden="true"><span class="b-C">C</span><span class="b-C">C</span><span class="b-C">C</span><span class="b-T">T</span><span class="b-C">C</span></span>Publications</p>
           <h1 class="page-header__title">Selected work</h1>
           <p class="page-header__lede">
             Papers and preprints at the intersection of genomics, neuroimaging, and
@@ -44,55 +44,59 @@
         </div>
       </section>
 
+      <div class="seqband" aria-hidden="true">
+        <div class="seqband__ends"><span>5′</span><span>3′</span></div>
+        <div class="seqband__viewport"><div class="seqband__track"></div></div>
+        <div class="seqband__ends"><span>3′</span><span>5′</span></div>
+      </div>
+
       <section class="section publications-page">
+        <h2 class="pub__group">Under review</h2>
         <ol class="pub__list">
           <li class="pub">
             <span class="pub__year">2026</span>
             <div class="pub__body">
-              <a class="pub__title" href="#"
-                >Multimodal neuroimaging-genetic analysis of Alzheimer's disease at scale</a
+              <a class="pub__title" href="https://doi.org/10.64898/2026.10.28.26366764" target="_blank" rel="noopener"
+                >A connection-level genetic atlas of human cortical functional connectivity at rest and during a task</a
               >
               <p class="pub__authors">
-                <strong>Yuyang Deng</strong>, Co-author A, Co-author B, Co-author C
+                Shushan Wu, Bingxin Zhao, Zhiwen Jiang, Akemi Hara, Zehui Sun, Xiaoqi Li,
+                Zhaoyang Zhang, Xiaoyu Qi, Isaac Pan, Yuqi Cheng, Yukang Jiang, Borui Tang,
+                Shuai Huang, Shan Gao, Shucheng Liu, Shilin Yu, Yuhao Zhou, Peter Guan,
+                Mingcheng Hu, <strong>Yuyang Deng</strong>, Yun Li, Jason Stein,
+                Patrick F. Sullivan, Tengfei Li, Hongtu Zhu
               </p>
-              <p class="pub__venue"><em>In preparation</em></p>
+              <p class="pub__venue"><em>Nature Communications</em>, under review</p>
               <p class="pub__links">
-                <a href="#">Preprint</a>
-                <span aria-hidden="true">·</span>
-                <a href="#">Code</a>
+                <a href="https://doi.org/10.64898/2026.10.28.26366764" target="_blank" rel="noopener">medRxiv preprint</a>
               </p>
             </div>
           </li>
           <li class="pub">
-            <span class="pub__year">2025</span>
+            <span class="pub__year">2026</span>
             <div class="pub__body">
-              <a class="pub__title" href="#"
-                >Brain-wave dynamics in TR-PTSD and OCD: rhythmic amplitude and entropy metrics</a
+              <span class="pub__title"
+                >Rare genetic variation links the human brain to disease beyond common variants</span
               >
               <p class="pub__authors">
-                Co-author D, <strong>Yuyang Deng</strong>, Co-author E
+                Zirui Fan, Yilin Yang, Xiaoqi Li, Jason Stein, Patrick Sullivan, Yuqi Cheng,
+                Borui Tang, Xiaoyu Qi, Zehui Sun, Shan Gao, Shucheng Liu, Shilin Yu,
+                Akemi Hara, <strong>Yuyang Deng</strong>, Yuhao Zhou, Runpeng Dai,
+                Shuai Huang, Zhiwen Jiang, Xihao Li, Michael Gandal, Tengfei Li,
+                Hongtu Zhu, Bingxin Zhao
               </p>
-              <p class="pub__venue"><em>In preparation</em> · Duke Suthana Lab</p>
-              <p class="pub__links">
-                <a href="#">Preprint</a>
-              </p>
+              <p class="pub__venue"><em>Nature Genetics</em>, under review</p>
             </div>
           </li>
+        </ol>
+
+        <h2 class="pub__group">In preparation</h2>
+        <ol class="pub__list">
           <li class="pub">
-            <span class="pub__year">2025</span>
+            <span class="pub__year">—</span>
             <div class="pub__body">
-              <a class="pub__title" href="#"
-                >Single-cell transcription factor imputation for sparse epigenomic data</a
-              >
-              <p class="pub__authors">
-                <strong>Yuyang Deng</strong>, Co-author F, Co-author G
-              </p>
-              <p class="pub__venue"><em>In preparation</em> · UNC Lineberger, Jie Lab</p>
-              <p class="pub__links">
-                <a href="#">Preprint</a>
-                <span aria-hidden="true">·</span>
-                <a href="#">Code</a>
-              </p>
+              <span class="pub__title">A manuscript on profiling transcription-factor binding in single cells</span>
+              <p class="pub__venue">UNC Lineberger Comprehensive Cancer Center, Xu Lab</p>
             </div>
           </li>
         </ol>
