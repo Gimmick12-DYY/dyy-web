@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,6 +15,14 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("theme") === "light")
+            document.documentElement.setAttribute("data-theme", "light");
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <!-- Navigation -->
@@ -29,6 +37,10 @@
         <a href="blog.html">Blog</a>
         <a href="#contact">Contact</a>
         <a class="nav__cv" href="cv.pdf" target="_blank" rel="noopener">CV</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to day mode" title="Day / night">
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
       </nav>
     </header>
 
@@ -188,45 +200,56 @@
       <!-- Projects -->
       <section class="section projects" id="projects">
         <p class="section__kicker"><span class="kicker__seq" title="GATA motif" aria-hidden="true"><span class="b-A">A</span><span class="b-G">G</span><span class="b-A">A</span><span class="b-T">T</span><span class="b-A">A</span><span class="b-A">A</span></span>Projects</p>
-        <h2 class="section__title">Things I've built &amp; explored</h2>
+        <h2 class="section__title">What I'm working on</h2>
         <div class="projects__grid">
-          <a class="project" href="#">
-            <span class="project__dot" data-world="both"></span>
-            <h3 class="project__title">Brain-Computer Interface Chip</h3>
+          <article class="project">
+            <span class="project__dot" data-world="dna"></span>
+            <h3 class="project__title">Single-cell TF binding analysis</h3>
             <p class="project__text">
-              UNC Infinite Brain Group — Verilog/RTL verification for chip testing
-              pipelines, and led the web-dev team building the project site
-              (NodeJS, Tailwind).
+              The end-to-end computational workflow for a new single-cell assay that profiles dozens of transcription factors and chromatin regulators at once: sparse reads to binding tracks, quality control, and downstream models. I maintain it as the lab's shared codebase on the Longleaf cluster.
             </p>
-            <span class="project__meta">Neuroengineering · Web · 2026</span>
-          </a>
-          <a class="project" href="#">
-            <span class="project__dot" data-world="both"></span>
-            <h3 class="project__title">ADRD Knowledge Graph</h3>
+            <span class="project__meta">Single-cell · Python · HPC · 2026–</span>
+          </article>
+          <article class="project">
+            <span class="project__dot" data-world="dna"></span>
+            <h3 class="project__title">Imputation for ultra-sparse data</h3>
             <p class="project__text">
-              Python backend for an Alzheimer's knowledge graph that uses LLMs
-              (OpenAI API) to update research datasets across health metadata.
+              A benchmark of seven imputation approaches, including cisTopic, scBasset, MAGIC and Borzoi, for extremely sparse single-cell binding data. It guides the design of the lab's own imputation model.
             </p>
-            <span class="project__meta">LLM · Alzheimer's · 2025–</span>
-          </a>
-          <a class="project" href="#">
-            <span class="project__dot" data-world="both"></span>
-            <h3 class="project__title">Alzheimer's Neuroimaging-Genetics</h3>
+            <span class="project__meta">Machine learning · Benchmarking · 2026</span>
+          </article>
+          <article class="project">
+            <span class="project__dot" data-world="dna"></span>
+            <h3 class="project__title">Regulatory networks</h3>
             <p class="project__text">
-              Parallel pipelines (ANTs, AlphaFold3, TBSS) on the UNC Longleaf
-              cluster across 100,000+ patient scans for multimodal analysis.
+              Modeling which transcription factors bind together and which genes they control. It brings together binding data, 3D genome contacts (Hi-C), protein structure prediction (AlphaFold3, Boltz-2), and public CRISPR perturbation data.
             </p>
-            <span class="project__meta">Neuroimaging · Genetics · 2025–</span>
-          </a>
-          <a class="project" href="#">
+            <span class="project__meta">Gene regulation · 3D genome · 2026–</span>
+          </article>
+          <article class="project">
+            <span class="project__dot" data-world="both"></span>
+            <h3 class="project__title">Imaging genetics at scale</h3>
+            <p class="project__text">
+              MRI pipelines that turn clinical structural and diffusion scans into brain phenotypes for 100,000+ participants (UK Biobank, HABS-HD, MCSA). They feed two genetics studies now under review, on rare variants and on functional connectivity.
+            </p>
+            <span class="project__meta">Neuroimaging · Statistical genetics · 2025–</span>
+          </article>
+          <article class="project">
+            <span class="project__dot" data-world="both"></span>
+            <h3 class="project__title">ADRD knowledge graph</h3>
+            <p class="project__text">
+              The Python backend of an Alzheimer's research knowledge graph that links studies, datasets and metadata, with an LLM pipeline that keeps it current as new work is published.
+            </p>
+            <span class="project__meta">LLMs · Alzheimer&#39;s · 2025–</span>
+          </article>
+          <article class="project">
             <span class="project__dot" data-world="wave"></span>
-            <h3 class="project__title">OCD VR Eye-Gaze Tracking</h3>
+            <h3 class="project__title">Brain-computer interface chip</h3>
             <p class="project__text">
-              A Unity VR program in C# that tracks OCD patients' eye-gaze distance
-              in real-life scenarios for clinical research.
+              UNC Infinite Brain Group. RTL verification in the chip's testing pipeline, and leading the web team that built the project site (Node.js, Tailwind).
             </p>
-            <span class="project__meta">VR · Neuroscience · 2025</span>
-          </a>
+            <span class="project__meta">Neuroengineering · Verilog · 2026</span>
+          </article>
         </div>
       </section>
 

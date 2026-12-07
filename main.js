@@ -672,8 +672,7 @@ function initMotifLogo() {
         {
           x: 0,
           y: 0,
-          class: "logo__letter",
-          fill: LOGO_COLORS[b],
+          class: `logo__letter b-${b}`,
           "font-size": FS,
           textLength: colW - 2,
           lengthAdjust: "spacingAndGlyphs",
@@ -693,11 +692,43 @@ function initMotifLogo() {
   host.appendChild(svg);
 }
 
+/* ------------------------------------------------------------------ *
+ *  DAY / NIGHT THEME : dark by default, remembered per visitor.
+ * ------------------------------------------------------------------ */
+const THEME_COLORS = {
+  light: { dna: "#3f352c", dna2: "#6b5a45", wave: "#9b876e", wave2: "#b6a79e" },
+  dark: { dna: "#cfe7dd", dna2: "#8cc5b0", wave: "#e0a96d", wave2: "#a9805a" },
+};
+
+function applyTheme(theme) {
+  const t = theme === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", t);
+  Object.assign(COLORS, THEME_COLORS[t]);
+  document.querySelectorAll(".theme-toggle").forEach((btn) => {
+    btn.setAttribute("aria-label", t === "dark" ? "Switch to day mode" : "Switch to night mode");
+  });
+}
+
+function initThemeToggle() {
+  applyTheme(document.documentElement.getAttribute("data-theme"));
+  document.querySelectorAll(".theme-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+    });
+  });
+}
+
 /* ------------------------------------------------------------------ */
 document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  initThemeToggle();
   initHero();
   initDnaCard();
   initWaveCard();
