@@ -1063,3 +1063,13 @@ html[data-theme="dark"] .card--dna:hover { border-color: var(--dna); }
   bottom: auto;
   height: 50%;
 }
+
+.project__text a {
+  color: var(--wave);
+  border-bottom: 1px solid currentColor;
+  transition: color 0.2s ease;
+}
+
+.project__text a:hover {
+  color: var(--espresso);
+}
